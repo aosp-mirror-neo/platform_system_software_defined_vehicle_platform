@@ -28,24 +28,30 @@ cc_defaults {
 }
 
 rust_defaults {
-    name: "sdv_tracing_rust_defaults_base",
-    rustlibs: [
-        "libatrace_tracing_subscriber",
-        "libsdv_tracing_rust",
-        "libtracing_subscriber",
-    ],
-    defaults_visibility: ["//visibility:private"],
+    name: "sdv_tracing_init@rust_defaults",
+    rustlibs: select(product_variable("debuggable"), {
+        // userdebug and eng builds
+        true: [
+            "libatrace_tracing_subscriber",
+            "libsdv_tracing_rust",
+            "libtracing_subscriber",
+        ],
+        // user builds
+        false: [
+            "libsdv_tracing_rust_no_tracing",
+        ],
+    }),
 }
 
 // Internal module for testing only.
 rust_defaults {
     name: "sdv_tracing_test@enabled_rust_defaults",
-    defaults: [
-        "sdv_tracing_rust_defaults_base",
-    ],
     rustlibs: [
+        "libatrace_tracing_subscriber",
+        "libsdv_tracing_rust",
         "libtracing",
         "libtracing_core",
+        "libtracing_subscriber",
     ],
     visibility: [
         "//system/software_defined_vehicle/platform/tracing:__subpackages__",
@@ -55,10 +61,8 @@ rust_defaults {
 // Internal module for testing only.
 rust_defaults {
     name: "sdv_tracing_test@disabled_rust_defaults",
-    defaults: [
-        "sdv_tracing_rust_defaults_base",
-    ],
     rustlibs: [
+        "libsdv_tracing_rust_no_tracing",
         "libtracing_max_level_off",
     ],
     visibility: [
@@ -74,7 +78,7 @@ rust_defaults {
 rust_defaults {
     name: "sdv_tracing@rust_defaults",
     defaults: [
-        "sdv_tracing_rust_defaults_base",
+        "sdv_tracing_init@rust_defaults",
         "sdv_tracing_instrument@rust_defaults",
     ],
 }

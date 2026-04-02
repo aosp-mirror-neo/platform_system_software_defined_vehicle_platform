@@ -14,23 +14,27 @@
 
 //! Resuable default tracing initialization.
 
-use atrace_tracing_subscriber::AtraceSubscriber;
-use sdv_status_rs::{SdvResult, SdvStatus, SdvStatusCode};
-use tracing_subscriber::prelude::__tracing_subscriber_SubscriberExt;
-use tracing_subscriber::util::SubscriberInitExt;
+use sdv_status_rs::SdvResult;
 
-fn init_error_as_sdv_status(err: tracing_subscriber::util::TryInitError) -> SdvStatus {
-    // In practice, a TryInitError should only happen if a subscriber already exists.
-    // However, there is no structured way to determine that, so we set Unknown status code and rely on a human-readable message.
-    SdvStatus::with_message(SdvStatusCode::Unknown, format!("{err}"))
-}
-
-/// Initializes tracing with ATrace subscriber. Fails if a subscriber has already been initialized.
+/// Initializes tracing with ATrace subscriber when 'no_tracing' feature is not enabled.
+/// Fails if a subscriber has already been initialized.
 pub fn try_init_tracing() -> SdvResult<()> {
-    tracing_subscriber::registry()
-        .with(AtraceSubscriber::default().with_filter())
-        .try_init()
-        .map_err(init_error_as_sdv_status)?;
+    #[cfg(not(feature = "no_tracing"))]
+    {
+        use sdv_status_rs::{SdvStatus, SdvStatusCode};
+        use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
+
+        tracing_subscriber::registry()
+            .with(atrace_tracing_subscriber::AtraceSubscriber::default().with_filter())
+            .try_init()
+            .map_err(|err| {
+                // In practice, a TryInitError should only happen if a subscriber already exists.
+                // However, there is no structured way to determine that, so we set Unknown status
+                // code and rely on a human-readable message.
+                SdvStatus::with_message(SdvStatusCode::Unknown, err.to_string())
+            })?;
+    }
+
     Ok(())
 }
 
