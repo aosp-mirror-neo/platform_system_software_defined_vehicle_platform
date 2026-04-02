@@ -45,7 +45,7 @@ pub struct DiceDriver<'a> {
 
 impl DiceDriver<'_> {
     /// Expose internal DiceArtifactsWithDiceChain
-    pub fn dice_artifacts(&self) -> &DiceArtifactsWithDiceChain {
+    pub fn dice_artifacts(&self) -> &DiceArtifactsWithDiceChain<'_> {
         &self.dice_artifacts
     }
 
