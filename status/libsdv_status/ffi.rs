@@ -180,7 +180,7 @@ pub struct ASDV_Status {
 /// The error message for C APIs is an experimental feature that we are testing
 /// right now, and it may need to be removed in the future, and consequently API
 /// surface can be reshaped to accommodate that.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn ASDV_Status_create(
     status_code: sdv_status_t,
     message: Option<NonNull<c_char>>,
@@ -204,7 +204,7 @@ pub unsafe extern "C" fn ASDV_Status_create(
 }
 
 /// Creates an OK status.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn ASDV_Status_createOk() -> NonNull<ASDV_Status> {
     // SAFETY: `ASDV_Status_create()` takes a `nullptr` to create an
     // `ASDV_Status` with no error message.
@@ -242,7 +242,7 @@ unsafe fn get_status_ref(status: Option<NonNull<ASDV_Status>>) -> Option<Arc<ASD
 /// # Safety
 /// The caller guarantees that `status` is a valid pointer created with
 /// ASDV_Status_create().
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn ASDV_Status_clone(
     status: Option<NonNull<ASDV_Status>>,
 ) -> Option<NonNull<ASDV_Status>> {
@@ -259,7 +259,7 @@ pub unsafe extern "C" fn ASDV_Status_clone(
 /// # Safety
 /// The caller guarantees that `status` is a valid pointer created with
 /// ASDV_Status_create().
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn ASDV_Status_isOk(status: Option<NonNull<ASDV_Status>>) -> bool {
     // SAFETY: The caller guarantees that `status` is a valid pointer created
     // with ASDV_Status_create().
@@ -271,7 +271,7 @@ pub unsafe extern "C" fn ASDV_Status_isOk(status: Option<NonNull<ASDV_Status>>) 
 /// # Safety
 /// The caller guarantees that `status` is a valid pointer created with
 /// ASDV_Status_create().
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn ASDV_Status_getStatus(
     status: Option<NonNull<ASDV_Status>>,
 ) -> sdv_status_t {
@@ -291,7 +291,7 @@ pub unsafe extern "C" fn ASDV_Status_getStatus(
 /// The error message for C APIs is an experimental feature that we are testing
 /// right now, and it may need to be removed in the future, and consequently API
 /// surface can be reshaped to accommodate that.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn ASDV_Status_getMessage(
     status: Option<NonNull<ASDV_Status>>,
 ) -> Option<NonNull<c_char>> {
@@ -319,7 +319,7 @@ pub unsafe extern "C" fn ASDV_Status_getMessage(
 /// # Safety
 /// The caller guarantees that `status` is a valid pointer created with
 /// ASDV_Status_create().
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn ASDV_Status_destroy(status: Option<NonNull<ASDV_Status>>) {
     if let Some(inner) = status {
         // SAFETY: The caller guarantees that `status` is a valid pointer
