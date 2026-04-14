@@ -31,7 +31,7 @@ use log::trace;
 /// 2. if not None, `abort_handler` must be not null and valid for the entire program runtime
 /// 3. if not None, `abort_handler` must either not return, or never use its argument after returning
 /// 4. `out_buf` must be a valid bytes array with length of `out_buf_len`
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn __sdv_init_rust_logger(
     abort_handler: Option<unsafe extern "C" fn(*const core::ffi::c_char)>,
     log_tag: *const core::ffi::c_char,

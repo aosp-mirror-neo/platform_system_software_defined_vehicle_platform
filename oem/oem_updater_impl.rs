@@ -93,14 +93,17 @@ impl OemUpdaterImpl {
         let mut update_status = self.update_status.lock().unwrap();
         update_status.update(UpdateState::Active)?;
 
-        if let Err(err) = self.get_current_slot() {
-            error!("Error getting current slot: {err}");
-        } else {
-            let current_slot = self.get_current_slot().unwrap();
-            let active_slot = current_slot.get_other_slot();
+        match self.get_current_slot() {
+            Err(err) => {
+                error!("Error getting current slot: {err}");
+            }
+            _ => {
+                let current_slot = self.get_current_slot().unwrap();
+                let active_slot = current_slot.get_other_slot();
 
-            self.system_properties.write(ACTIVE_OEM_SLOT_PROPERTY, &active_slot.to_string())?;
-            self.metadata_writer.write_active_slot(self.get_active_slot()?)?;
+                self.system_properties.write(ACTIVE_OEM_SLOT_PROPERTY, &active_slot.to_string())?;
+                self.metadata_writer.write_active_slot(self.get_active_slot()?)?;
+            }
         }
 
         self.metadata_writer.write_update_state(UpdateState::ActivePreReboot, UPDATE_STATE_PATH)?;

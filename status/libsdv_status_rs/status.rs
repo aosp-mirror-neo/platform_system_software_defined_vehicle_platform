@@ -25,10 +25,10 @@ use crate::status_code::SdvStatusCode;
 /// [SdvStatus] from the causal [SdvStatus].
 #[macro_export]
 macro_rules! derive {
-    ($code:expr) => {
+    ($code:expr_2021) => {
         |status| $crate::SdvStatus::with_cause($code, status)
     };
-    ($code:expr, $message:expr) => {
+    ($code:expr_2021, $message:expr_2021) => {
         |status| $crate::SdvStatus::with_cause_and_message($code, status, $message)
     };
 }
