@@ -16,9 +16,8 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-// Tracing components reusable across SDV.
-rust_library {
-    name: "libsdv_tracing_rust",
+rust_defaults {
+    name: "libsdv_tracing_rust@rust_defaults",
     crate_name: "sdv_tracing",
     srcs: [
         "src/tracing_init.rs",
@@ -27,8 +26,6 @@ rust_library {
         "sdv@rust_defaults",
     ],
     rustlibs: [
-        "libatrace_tracing_subscriber",
-        "libtracing_subscriber",
         "libsdv_status_rs",
     ],
     host_supported: true,
@@ -39,6 +36,29 @@ rust_library {
         "//apex_available:platform",
     ],
     min_sdk_version: "34",
+}
+
+// Tracing components reusable across SDV for debuggable builds.
+rust_library {
+    name: "libsdv_tracing_rust",
+    defaults: [
+        "libsdv_tracing_rust@rust_defaults",
+    ],
+    rustlibs: [
+        "libatrace_tracing_subscriber",
+        "libtracing_subscriber",
+    ],
+}
+
+// Tracing components reusable across SDV for non-debuggable builds.
+rust_library {
+    name: "libsdv_tracing_rust_no_tracing",
+    defaults: [
+        "libsdv_tracing_rust@rust_defaults",
+    ],
+    features: [
+        "no_tracing",
+    ],
 }
 
 rust_test {

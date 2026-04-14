@@ -33,6 +33,7 @@ rust_binary {
         "sdv@rust_defaults",
         "sdv_tracing_test@enabled_rust_defaults",
     ],
+    prefer_rlib: true,
 }
 
 rust_binary {
@@ -42,6 +43,7 @@ rust_binary {
         "sdv@rust_defaults",
         "sdv_tracing_test@disabled_rust_defaults",
     ],
+    prefer_rlib: true,
 }
 
 rust_test {
