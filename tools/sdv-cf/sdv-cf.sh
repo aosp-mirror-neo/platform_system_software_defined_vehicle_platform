@@ -36,7 +36,7 @@ GOT_PREPROVISIONED_ARG="false"
 print_help() {
   echo "Helps putting toguether the very long list of parameters needed to properly create or"
   echo "start a sample SDV VM with Cuttlefish."
-  echo "It expects either an sdv_core_cf or an sdv_ivi_cf lunch target that was already built with m"
+  echo "It expects either an aosp_cf_x86_64_sdv_core or an sdv_ivi_cf lunch target that was already built with m"
   echo ""
   echo "Usage:"
   echo "$TOOL_NAME COMMAND OPTIONS"

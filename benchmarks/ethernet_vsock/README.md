@@ -21,7 +21,7 @@
 ```bash
   cd path/to/android-repo
   source build/envsetup.sh
-  lunch sdv_core_cf-userdebug
+  lunch aosp_cf_x86_64_sdv_core-userdebug
   m sdv_benchmark_ethernet_vsock_server sdv_benchmark_ethernet_vsock_client
 ```
 
@@ -31,21 +31,21 @@ options to configure the benchmark.
 
 On the server side, you can specify
 
-* `-o <file>` – sets the output file (.csv) to which the benchmark appends the
+*   `-o <file>` – sets the output file (.csv) to which the benchmark appends the
     results. The benchmark adds a header for each run, so that there is a split
     between runs. CSV can then, for example, be imported into Google Sheets or
     using Python Pandas.
-* `-v` – when specified, vsock is used instead of ethernet
-* `-w <write-size>` – specifies the maximum number of kilobytes per call to
+*   `-v` – when specified, vsock is used instead of ethernet
+*   `-w <write-size>` – specifies the maximum number of kilobytes per call to
     the system call write.
-* `-r <roundtrip count>` – number of roundtrips per iteration
-* `-i <iterations>` – specifies the number of iterations
-* `-d <duration>` – specifies the number of seconds for each iteration in the
+*   `-r <roundtrip count>` – number of roundtrips per iteration
+*   `-i <iterations>` – specifies the number of iterations
+*   `-d <duration>` – specifies the number of seconds for each iteration in the
     throughput benchmark
 
 On the client side, you can specify
 
-* `-v` – when specified, vsock is used instead of ethernet
+*   `-v` – when specified, vsock is used instead of ethernet
 
 Mandatory command line arguments (positional after optional arguments)
 
