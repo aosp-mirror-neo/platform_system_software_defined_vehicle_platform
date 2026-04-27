@@ -562,8 +562,7 @@ fn import_ec_p256_key_with_rkp_key_as_attest_key() -> anyhow::Result<()> {
     let encoded_x509_certificate = &certificates.first().unwrap().encodedCertificate;
     assert!(!encoded_x509_certificate.is_empty());
 
-    // Thorough verification of the X.509 certificate content is performed in
-    // mesh_auth_keymint_requirements_test. See b/401147333 for context.
+    // TODO: b/401147333 - verify the content as well of the X.509 certificate.
 
     Ok(())
 }
