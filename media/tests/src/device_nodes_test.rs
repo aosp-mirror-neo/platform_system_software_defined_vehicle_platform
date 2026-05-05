@@ -42,11 +42,10 @@ fn matching_device_exists(dir: &Path, filename_regex: &str) -> bool {
 
 #[test]
 fn test_playback_devices_exist() {
-    // Count available ALSA playback devices (/dev/snd/pcmC*D*c). We expect at least 7:
-    // - 1 backed by virtio-snd provided by Cuttlefish,
-    // - 6 loopback devices.
+    // Count available ALSA playback devices (/dev/snd/pcmC*D*p). We expect at least 3
+    // backed by virtio-snd provided by Cuttlefish.
     // If this fails, the audio driver(s) did not load correctly.
-    assert!(list_matching_devices(Path::new("/dev/snd"), r"^pcmC\d+D\d+p$").len() >= 7);
+    assert!(list_matching_devices(Path::new("/dev/snd"), r"^pcmC\d+D\d+p$").len() >= 3);
 }
 
 #[test]
