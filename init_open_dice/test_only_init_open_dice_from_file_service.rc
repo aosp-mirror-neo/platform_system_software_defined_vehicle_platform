@@ -12,6 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# NOTE: The name of this file is carefully selected to make it parsed after
+# init_open_dice_service.rc (as the files are parsed in alphabetical order when a whole directory
+# is imported).
+
 # On arm64 architectures, init_open_dice loads an SDV DICE chain from the /dev/open-dice0 device
 # and doesn't use any of the command line arguments passed.
 #
@@ -32,3 +36,6 @@ service init_open_dice /system_ext/bin/init_open_dice_from_file \
     user sdv_init_open_dice
     group system
     oneshot
+    # This file should be imported after the init_open_dice_service.rc, to override
+    # the arguments defined in it.
+    override

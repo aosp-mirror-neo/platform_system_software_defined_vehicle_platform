@@ -101,8 +101,11 @@ rust_binary {
     ],
     min_sdk_version: "35",
     system_ext_specific: true,
+    // NOTE: The name of the initrc file is carefully selected to make it parsed after
+    // init_open_dice_service.rc (as the files are parsed in alphabetical order when a
+    // whole directory is imported).
     init_rc: [
-        "init_open_dice_from_file_service.rc",
+        "test_only_init_open_dice_from_file_service.rc",
     ],
 }
 
