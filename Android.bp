@@ -18,7 +18,6 @@ package {
 
 cc_defaults {
     name: "sdv@cc_defaults",
-    cpp_std: "c++2b", // TODO: change to c++23 once it becomes a standard
     cflags: [
         "-Wall",
         "-Wextra",
