@@ -1,5 +1,17 @@
 #!/bin/bash
-# Copyright 2025 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 # This script runs multiple Builds of an APEX target 'com.sdv.bechnmark'
 # for different sizes of the same.
@@ -19,7 +31,7 @@ measurement() {
     m clean &> /dev/null
 
     # Measure the time required to complete an APEX build process
-    /usr/bin/time -v m com.sdv.google.benchmark > /dev/null
+    /usr/bin/time -v m com.android.sdv.sample.benchmark > /dev/null
 
     echo "BUILD EVERYTHING"
     # build everything to be sure the image is updated
@@ -27,7 +39,7 @@ measurement() {
 
     echo "RESETTING CVD"
     # reset cuttlefish instances
-    cvd reset -y &> /dev/null; cvd rm &> /dev/null ; cvd clear &> /dev/null
+    cvd reset -y &> /dev/null || true; cvd rm &> /dev/null || true; cvd clear &> /dev/null || true
 
     # create new cf instance
     cvd create -report_anonymous_usage_stats=yes &> /dev/null
@@ -38,10 +50,11 @@ measurement() {
 
     # get size of the apex
     adb root
-    echo "apex size on device: $(adb shell du -sh /apex/com.sdv.google.benchmark | awk '{print $1}')"
+    echo "apex size on device: $(adb shell du -sh /apex/com.android.sdv.sample.benchmark | awk '{print $1}')"
 
     # start service bundle and read RAM used by that PID
-    adb shell sdv_service_bundle start local-vm:com.sdv.google.benchmark.Publisher0ServiceBundle/instance1
+    adb shell setprop sdv.authz.enable false
+    adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.benchmark.Publisher0ServiceBundle/instance1
     PID=$(adb shell ps -A -o PID,NAME | grep Publisher0 | grep -oE "[[:space:]]+[0-9]+[[:space:]]+")
     adb shell ps -p"$PID"
 

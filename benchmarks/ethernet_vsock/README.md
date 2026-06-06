@@ -1,4 +1,18 @@
-<!-- Copyright 2024 Google LLC -->
+<!--
+  Copyright (C) 2026 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
 
 # SDV MultiVD IPv4 and VSock communication benchmarks
 
@@ -7,7 +21,7 @@
 ```bash
   cd path/to/android-repo
   source build/envsetup.sh
-  lunch sdv_core_cf-userdebug
+  lunch aosp_cf_x86_64_sdv_core-userdebug
   m sdv_benchmark_ethernet_vsock_server sdv_benchmark_ethernet_vsock_client
 ```
 
@@ -46,13 +60,13 @@ Server: port
 After building, push the binaries and libraries to the device as follows:
 
 ```bash
-adb -s 0.0.0.0:6520 push $OUT/apex/com.android.sdv.benchmarks.ethernet_vsock/bin/sdv_benchmark_ethernet_vsock_server /data/local/tmp
-adb -s 0.0.0.0:6521 push $OUT/apex/com.android.sdv.benchmarks.ethernet_vsock/bin/sdv_benchmark_ethernet_vsock_client /data/local/tmp
+adb -s 0.0.0.0:6520 push $OUT/apex/com.android.sdv.sample.benchmarks.ethernet_vsock/bin/sdv_benchmark_ethernet_vsock_server /data/local/tmp
+adb -s 0.0.0.0:6521 push $OUT/apex/com.android.sdv.sample.benchmarks.ethernet_vsock/bin/sdv_benchmark_ethernet_vsock_client /data/local/tmp
 
 # Push protobuf library (you might need to change the version or build target in the path)
 
-adb -s 0.0.0.0:6520 push $T/out/soong/.intermediates/external/protobuf/libprotobuf-cpp-lite/android_product_x86_64_silvermont_shared_apex10000/libprotobuf-cpp-lite-21.12.so /data/local/tmp
-adb -s 0.0.0.0:6521 push $T/out/soong/.intermediates/external/protobuf/libprotobuf-cpp-lite/android_product_x86_64_silvermont_shared_apex10000/libprotobuf-cpp-lite-21.12.so /data/local/tmp
+adb -s 0.0.0.0:6520 push $T/out/soong/.intermediates/external/protobuf/libprotobuf-cpp-lite/android_product_x86_64_silvermont_shared_apex10000/libprotobuf-cpp-lite-6.33.5.so /data/local/tmp
+adb -s 0.0.0.0:6521 push $T/out/soong/.intermediates/external/protobuf/libprotobuf-cpp-lite/android_product_x86_64_silvermont_shared_apex10000/libprotobuf-cpp-lite-6.33.5.so /data/local/tmp
 ```
 
 Lastly, you need to set the *LD_LIBRARY_PATH* environment variable to the path

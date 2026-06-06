@@ -1,4 +1,16 @@
-// Copyright 2024 Google LLC
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
 //! Test KeyMint functionalities and integration to SDV. Uses `rdroidtest` ignore_if macro.
 
@@ -429,9 +441,9 @@ fn sdv_keymint_delete_key_test() -> anyhow::Result<()> {
         None,
     );
 
-    if key_creation_result.is_err() {
+    if let Err(ref err) = key_creation_result {
         assert_eq!(
-            key_creation_result.unwrap_err(),
+            *err,
             Status::new_service_specific_error(ErrorCode::ROLLBACK_RESISTANCE_UNAVAILABLE.0, None)
         );
         // The pure soft KeyMint doesn't support rollback resistance

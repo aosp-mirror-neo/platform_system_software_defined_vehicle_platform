@@ -1,5 +1,17 @@
 #!/bin/sh
-# Copyright 2024 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 TOOL_NAME=$(basename "$0")
 
@@ -24,7 +36,7 @@ GOT_PREPROVISIONED_ARG="false"
 print_help() {
   echo "Helps putting toguether the very long list of parameters needed to properly create or"
   echo "start a sample SDV VM with Cuttlefish."
-  echo "It expects either an sdv_core_cf or an sdv_ivi_cf lunch target that was already built with m"
+  echo "It expects either an aosp_cf_x86_64_sdv_core or an sdv_ivi_cf lunch target that was already built with m"
   echo ""
   echo "Usage:"
   echo "$TOOL_NAME COMMAND OPTIONS"
@@ -39,7 +51,7 @@ print_help() {
   echo "  -b|--boot_mode=...       [OPTIONAL] The SDV Boot Mode. Either locked or unlocked. Default: $SDV_BOOT_MODE"
   echo "  -f|--factory_trust=...   [OPTIONAL] The VVMFactoryTrust. Default: automatically set"
   echo "                           Useful when testing the factory provisioning flow."
-  echo "  -z|--authz_enable=...    [OPTIONAL] Enable/Disable Authz. Either true or false. Default: $AUTHZ_ENABLE"
+  echo "  -z|--authz_enable=...    [OPTIONAL] Set Authz enforcement mode: permissions_only|acls_only|lenient|strict|disabled|true|false. Default: $AUTHZ_ENABLE"
   echo "  --blank                  [OPTIONAL] Use a blank vvmtruststore image. Useful to test the factory"
   echo "                                      provisioning flow."
   echo "  -s|--enforce_selinux=... [OPTIONAL] Enable/disable SELinux. Default: $ENFORCE_SELINUX"
@@ -184,7 +196,10 @@ if [ "${PREPROVISIONED}" = "etc" ]; then
 fi
 
 if [ "${PREPROVISIONED}" = "img" ]; then
-  VVMTRUSTSTORE_IMG_FILENAME="vvmtruststore_preprovisioned_$SDV_INSTANCE_NAME.img"
+  # Truncate the instance name (e.g. instance1 -> 1), because, due to character count limits, the
+  # image files don't have "instance" in their names.
+  VVM_IMG_ID="${SDV_INSTANCE_NAME#instance}"
+  VVMTRUSTSTORE_IMG_FILENAME="vvmtruststore_preprovisioned_${VVM_IMG_ID}.img"
 else
   VVMTRUSTSTORE_IMG_FILENAME="vvmtruststore.img"
 fi
@@ -219,6 +234,20 @@ if [ "${PREPROVISIONED}" != "none" ]; then
   # Ideally it should be possible to create a cuttlefish VM that is already
   # AVB-locked.
   PARAMS="${PARAMS} androidboot.sdv.ignore_avb_state=true"
+fi
+
+# Set the required vvmtruststore_device bootconfig to the path where Cuttlefish exposes the
+# vvmtruststore partition when the -default_vvmtruststore_file_name argument is used.
+# TODO: b/482049183 - set it to the instance specific vvmtruststore block device once the
+#       pre-requisite Cuttlefish feature is rolled out.
+PARAM_VVMTRUSTSTORE_DEVICE="androidboot.sdv.vvmtruststore_device=/dev/block/by-name/vvmtruststore"
+PARAMS="${PARAMS} ${PARAM_VVMTRUSTSTORE_DEVICE}"
+
+# Similar to an OEM setup, start someip agents only on one SDV Instance
+if [ "${SDV_INSTANCE_NAME}" = "instance1" ]; then
+  PARAMS="${PARAMS} androidboot.sdv.someip.enable=true"
+else
+  PARAMS="${PARAMS} androidboot.sdv.someip.enable=false"
 fi
 
 # Exit if a command fails

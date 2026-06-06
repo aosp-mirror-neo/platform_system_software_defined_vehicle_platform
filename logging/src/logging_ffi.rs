@@ -1,4 +1,16 @@
-// Copyright 2023 Google LLC
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
 //! C++/Rust interop helpers for the SDV logging library.
 
@@ -19,7 +31,7 @@ use log::trace;
 /// 2. if not None, `abort_handler` must be not null and valid for the entire program runtime
 /// 3. if not None, `abort_handler` must either not return, or never use its argument after returning
 /// 4. `out_buf` must be a valid bytes array with length of `out_buf_len`
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn __sdv_init_rust_logger(
     abort_handler: Option<unsafe extern "C" fn(*const core::ffi::c_char)>,
     log_tag: *const core::ffi::c_char,

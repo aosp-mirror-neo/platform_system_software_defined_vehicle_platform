@@ -1,4 +1,16 @@
-// Copyright 2024 Google LLC
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
 use std::fs::DirEntry;
 use std::os::unix::fs::FileTypeExt;
@@ -30,11 +42,10 @@ fn matching_device_exists(dir: &Path, filename_regex: &str) -> bool {
 
 #[test]
 fn test_playback_devices_exist() {
-    // Count available ALSA playback devices (/dev/snd/pcmC*D*c). We expect at least 7:
-    // - 1 backed by virtio-snd provided by Cuttlefish,
-    // - 6 loopback devices.
+    // Count available ALSA playback devices (/dev/snd/pcmC*D*p). We expect at least 3
+    // backed by virtio-snd provided by Cuttlefish.
     // If this fails, the audio driver(s) did not load correctly.
-    assert!(list_matching_devices(Path::new("/dev/snd"), r"^pcmC\d+D\d+p$").len() >= 7);
+    assert!(list_matching_devices(Path::new("/dev/snd"), r"^pcmC\d+D\d+p$").len() >= 3);
 }
 
 #[test]

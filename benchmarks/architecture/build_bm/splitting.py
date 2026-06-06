@@ -1,4 +1,16 @@
-# Copyright 2025 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 import os
 import math
@@ -62,9 +74,22 @@ def get_current_year():
   return now.year
 
 DEFAULT_ANDROID_BP = """
-// Copyright {current_year} Google LLC
+// Copyright (C) {current_year} The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 package {{
-  default_applicable_licenses: ["sdv_license"],
+  default_applicable_licenses: ["Android-Apache-2.0"],
 }}
 """
 
@@ -121,8 +146,8 @@ if __name__ == "__main__":
 
     # update generated Android.bp
     # lib_big_catalog to only the specific one.
-    for generated_folder in get_folders_in_path("generated_rs/com/sdv/google/benchmark"):
-        android_bp_to_update = "generated_rs/com/sdv/google/benchmark/" + generated_folder + "/Android.bp"
+    for generated_folder in get_folders_in_path("generated_rs/com/android/sdv/sample/benchmark"):
+        android_bp_to_update = "generated_rs/com/android/sdv/sample/benchmark/" + generated_folder + "/Android.bp"
         full_sed_command = """sed -i 's/"libbenchmark_messages_big_catalog"/"{libname}"/g' {filename}"""
 
         if generated_folder[0] == "r":
@@ -147,14 +172,14 @@ if __name__ == "__main__":
     # update pubsub
     for i in range(BASE_INDEX_PUBSUB):
         group_name = filename_to_group[f"pubsub{i}.proto"]
-        find_and_replace_generated_rust_code_command = f"find generated_rs/com/sdv/google/benchmark/publisher{i} -type f -exec sed -i 's/benchmark_messages_big_catalog::pubsub{i}::/benchmark_messages_big_catalog_pubsub{group_name}::pubsub{i}::/g' {{}} \;"
+        find_and_replace_generated_rust_code_command = f"find generated_rs/com/android/sdv/sample/benchmark/publisher{i} -type f -exec sed -i 's/benchmark_messages_big_catalog::pubsub{i}::/benchmark_messages_big_catalog_pubsub{group_name}::pubsub{i}::/g' {{}} \;"
         subprocess.run(find_and_replace_generated_rust_code_command, shell=True, check=True, capture_output=True, text=True)
 
-        find_and_replace_generated_rust_code_command = f"find generated_rs/com/sdv/google/benchmark/publisher{i} -type f -exec sed -i -E 's/benchmark_messages_big_catalog::pubsub[0-9]+::/benchmark_messages_big_catalog_pubsub{group_name}::pubsub{i}::/g' {{}} \;"
+        find_and_replace_generated_rust_code_command = f"find generated_rs/com/android/sdv/sample/benchmark/publisher{i} -type f -exec sed -i -E 's/benchmark_messages_big_catalog::pubsub[0-9]+::/benchmark_messages_big_catalog_pubsub{group_name}::pubsub{i}::/g' {{}} \;"
         subprocess.run(find_and_replace_generated_rust_code_command, shell=True, check=True, capture_output=True, text=True)
 
     # update rpc
-    find_rpc_messages_command = 'grep -oP "big_catalog::rpc(\d+)::" generated_rs/com/sdv/google/benchmark/rpc0/benchmark_service0/lib.rs | grep -oE "[0-9]+" | uniq'
+    find_rpc_messages_command = 'grep -oP "big_catalog::rpc(\d+)::" generated_rs/com/android/sdv/sample/benchmark/rpc0/benchmark_service0/lib.rs | grep -oE "[0-9]+" | uniq'
     result = subprocess.run(find_rpc_messages_command, shell=True, capture_output=True, text=True, check=True)
     used_rpc_message = int(result.stdout)
 
@@ -165,7 +190,7 @@ if __name__ == "__main__":
     # update mixed
     for i in range(NUMBER_OF_MIXED_SB):
         group_name = filename_to_group[f"pubsub{i + BASE_INDEX_PUBSUB}.proto"]
-        find_and_replace_mixed_service_bundle_command = f"find generated_rs/com/sdv/google/benchmark/mixed{i} -type f -exec sed -i 's/benchmark_messages_big_catalog::pubsub{i + BASE_INDEX_PUBSUB}::/benchmark_messages_big_catalog_pubsub{group_name}::pubsub{i + BASE_INDEX_PUBSUB}::/g' {{}} \;"
+        find_and_replace_mixed_service_bundle_command = f"find generated_rs/com/android/sdv/sample/benchmark/mixed{i} -type f -exec sed -i 's/benchmark_messages_big_catalog::pubsub{i + BASE_INDEX_PUBSUB}::/benchmark_messages_big_catalog_pubsub{group_name}::pubsub{i + BASE_INDEX_PUBSUB}::/g' {{}} \;"
         subprocess.run(find_and_replace_mixed_service_bundle_command, shell=True, check=True, capture_output=True, text=True)
 
     ## Update ServiceBundle OEM code

@@ -1,11 +1,23 @@
-// Copyright 2025 Google LLC
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
 //! Shared library implementing 'Publisher1' service bundle logic.
 
 use benchmark_messages_big_catalog::pubsub::BenchmarkInfo128B1;
 use log::debug;
 use sdv::mw::SdvComms;
-use sdv_mw_rs_com_sdv_google_benchmark_publisher1::Publisher1;
+use sdv_mw_rs_com_android_sdv_sample_benchmark_publisher1::Publisher1;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
 
@@ -79,7 +91,9 @@ impl ServiceBundle for Publisher1ServiceBundle {
 async fn sdv_main(mut service_bundle: Publisher1) -> sdv::status::SdvResult<()> {
     // Take ownership of two publications from service bundle and put them in an array.
     let tp_publishers: Vec<sdv::mw::Publisher<BenchmarkInfo128B1>> =
-        sdv_mw_rs_com_sdv_google_benchmark_publisher1::publisher::Variant::<BenchmarkInfo128B1>::ALL_VARIANTS
+        sdv_mw_rs_com_android_sdv_sample_benchmark_publisher1::publisher::Variant::<
+            BenchmarkInfo128B1,
+        >::ALL_VARIANTS
             .iter()
             .map(|v| service_bundle.take_publisher(*v).expect("Must not be taken"))
             .collect();

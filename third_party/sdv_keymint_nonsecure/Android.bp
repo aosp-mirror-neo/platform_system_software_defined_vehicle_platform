@@ -1,3 +1,17 @@
+// Copyright 2021 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 package {
     default_applicable_licenses: ["hardware_interfaces_license_in_sdv"],
 }
@@ -49,10 +63,13 @@ rust_binary {
     rustlibs: [
         "libandroid_logger",
         "libbinder_rs",
+        "libhex",
         "liblog_rust",
         "libkmr_hal",
         "libkmr_hal_nonsecure",
-        "libkmr_ta_sdv_nonsecure",
+        "libkmr_ta",
+        "libkmr_ta_nonsecure",
+        "librustutils",
     ],
     required: [
         "android.sdv.hardware.hardware_keystore.xml",
@@ -62,24 +79,6 @@ rust_binary {
         "android.sdv.hardware.security.sharedsecret-service.xml",
         "android.sdv.hardware.security.secureclock-service.xml",
     ],
-}
-
-rust_library {
-    name: "libkmr_ta_sdv_nonsecure",
-    crate_name: "kmr_ta_sdv_nonsecure",
-    vendor_available: true,
-    lints: "android",
-    rustlibs: [
-        "libhex",
-        "liblibc",
-        "liblog_rust",
-        "libkmr_common",
-        "libkmr_crypto_boring",
-        "libkmr_ta",
-        "libkmr_wire",
-        "librustutils",
-    ],
-    srcs: ["ta/lib.rs"],
 }
 
 prebuilt_etc {
@@ -93,9 +92,6 @@ apex {
     name: "com.android.sdv.hardware.keymint.rust_nonsecure",
     manifest: "manifest.json",
     file_contexts: "file_contexts",
-    // Must use the same key as the one that the KeyMint APEX has in Cuttlefish, otherwise it's not
-    // possible to swap it out with this KeyMint implementation in runtime.
-    // See: https://source.android.com/docs/core/ota/vendor-apex#apex_selection_at_bootup.
     key: "com.google.cf.apex.key",
     certificate: ":com.android.hardware.certificate",
     soc_specific: true,
@@ -106,6 +102,11 @@ apex {
     prebuilts: [
         "android.sdv.hardware.security.keymint-service.nonsecure.apex.rc",
         "android.sdv.hardware.hardware_keystore.xml",
+    ],
+    overrides: [
+        "com.android.hardware.keymint.rust_cf_remote",
+        "com.android.hardware.keymint.rust_nonsecure",
+        "com.android.hardware.keymint.rust_cf_guest_trusty_nonsecure",
     ],
 }
 

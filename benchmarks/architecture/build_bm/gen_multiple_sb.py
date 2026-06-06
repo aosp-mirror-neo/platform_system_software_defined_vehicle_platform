@@ -1,4 +1,16 @@
-# Copyright 2025 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 import argparse
 import os
@@ -99,7 +111,7 @@ def write_service_bundle_rust(output_dir: str, filename: str, number: int, split
     proto_file_name = f"pubsub{number}" if split_in_different_files else "pubsub"
     proto_message_name = f"BenchmarkInfo128B{number}"
     publisher_bundle_name = f"Publisher{number}"
-    generated_library_name = f"sdv_mw_rs_com_sdv_google_benchmark_publisher{number}"
+    generated_library_name = f"sdv_mw_rs_com_android_sdv_sample_benchmark_publisher{number}"
 
     generate_file(f"{output_dir}/service_bundle_{filename}.rs", SERVICE_BUNDLE_RUST_TEMPLATE, {
             "proto_file_name":proto_file_name,

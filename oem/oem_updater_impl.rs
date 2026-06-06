@@ -1,4 +1,16 @@
-// Copyright 2024 Google LLC
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
 //! Defines the oem updater implementation.
 
@@ -10,7 +22,7 @@ use crate::oem_updater_error::OemUpdaterError;
 
 use log::{error, info};
 #[cfg(not(test))]
-use rustutils::system_properties;
+use rustutils::android::system_properties;
 use std::convert::{Into, TryFrom};
 use std::fmt::{self, Debug};
 use std::fs::{read_to_string, OpenOptions};
@@ -19,9 +31,9 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-const OEM_UPDATE_PATH: &str = "/oem_updates";
-const ACTIVE_SLOT_FILE_PATH: &str = "/oem_metadata/active_slot";
-const UPDATE_STATE_PATH: &str = "/oem_metadata/update_state";
+const OEM_AB_UPDATE_PATH: &str = "/oem_ab_updates";
+const ACTIVE_SLOT_FILE_PATH: &str = "/oem_ab_metadata/active_slot";
+const UPDATE_STATE_PATH: &str = "/oem_ab_metadata/update_state";
 const ACTIVE_OEM_SLOT_PROPERTY: &str = "persist.sdv.active_oem_slot";
 // TODO(b/379199763): Determine if this read-only property can be set by the bootloader instead.
 const CURRENT_OEM_SLOT_PROPERTY: &str = "ro.sdv.current_oem_slot";
@@ -67,9 +79,9 @@ impl OemUpdaterImpl {
         let mut update_status = self.update_status.lock().unwrap();
         update_status.update(UpdateState::Prepare)?;
 
-        let target_path = Path::new(OEM_UPDATE_PATH);
+        let target_path = Path::new(OEM_AB_UPDATE_PATH);
 
-        // After the update state has been updated to Prepare, the /oem_updates directory will be mounted.
+        // After the update state has been updated to Prepare, the /oem_ab_updates directory will be mounted.
         Self::wait_for_mount(target_path, MOUNT_TIMEOUT)?;
 
         self.metadata_writer.write_update_state(UpdateState::Prepare, UPDATE_STATE_PATH)?;
@@ -81,14 +93,17 @@ impl OemUpdaterImpl {
         let mut update_status = self.update_status.lock().unwrap();
         update_status.update(UpdateState::Active)?;
 
-        if let Err(err) = self.get_current_slot() {
-            error!("Error getting current slot: {err}");
-        } else {
-            let current_slot = self.get_current_slot().unwrap();
-            let active_slot = current_slot.get_other_slot();
+        match self.get_current_slot() {
+            Err(err) => {
+                error!("Error getting current slot: {err}");
+            }
+            _ => {
+                let current_slot = self.get_current_slot().unwrap();
+                let active_slot = current_slot.get_other_slot();
 
-            self.system_properties.write(ACTIVE_OEM_SLOT_PROPERTY, &active_slot.to_string())?;
-            self.metadata_writer.write_active_slot(self.get_active_slot()?)?;
+                self.system_properties.write(ACTIVE_OEM_SLOT_PROPERTY, &active_slot.to_string())?;
+                self.metadata_writer.write_active_slot(self.get_active_slot()?)?;
+            }
         }
 
         self.metadata_writer.write_update_state(UpdateState::ActivePreReboot, UPDATE_STATE_PATH)?;
@@ -518,7 +533,7 @@ mod tests {
         let result = oem_updater.prepare();
 
         match result {
-            Err(OemUpdaterError::MountError { path }) => assert_eq!(path, OEM_UPDATE_PATH),
+            Err(OemUpdaterError::MountError { path }) => assert_eq!(path, OEM_AB_UPDATE_PATH),
             Err(res) => panic!("Expected a MountError, got {res:?}"),
             Ok(_) => panic!("OemUpdaterImpl::new succeeded unexpectedly"),
         }
