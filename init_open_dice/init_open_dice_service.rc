@@ -14,7 +14,7 @@
 
 # On arm64 architectures, init_open_dice loads an SDV DICE chain from the /dev/open-dice0 device
 # and doesn't use any of the command line arguments passed.
-service init_open_dice /system_ext/bin/init_open_dice
+service init_open_dice /system/bin/init_open_dice
     class core
     disabled
     # logd is not available when init_open_dice is run, so it logs to stdio which is redirected to

@@ -84,7 +84,6 @@ rust_binary {
     init_rc: [
         "init_open_dice_service.rc",
     ],
-    system_ext_specific: true,
 }
 
 rust_binary {
@@ -100,7 +99,6 @@ rust_binary {
         "libopen_dice_driver_from_file",
     ],
     min_sdk_version: "35",
-    system_ext_specific: true,
     // NOTE: The name of the initrc file is carefully selected to make it parsed after
     // init_open_dice_service.rc (as the files are parsed in alphabetical order when a
     // whole directory is imported).
