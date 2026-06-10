@@ -18,6 +18,7 @@
 import argparse
 import enum
 import collections
+import os
 import re
 import sys
 from typing import List, Dict, Optional, NamedTuple
@@ -705,7 +706,7 @@ def print_intervals(intervals: List[Dict[str, List[float]]]):
     completion_times = [interval.completion_time() for interval in _intervals if interval.completion_time() is not None]
     active_times = [interval.active_time() for interval in _intervals if interval.active_time() is not None]
     for interval in _intervals:
-        if interval.started_time() > 0.04:
+        if interval.started_time() is not None and interval.started_time() > 0.04:
             print(f'warning: stage {stage_name} took {interval.started_time():.3f}, more than 0.2s to start')
     time_to_complete_mean = np.mean(completion_times)
     time_to_complete_min = np.min(completion_times)
@@ -731,9 +732,16 @@ args = parser.parse_args()
 results = []
 
 for file in args.logcat_file:
+  if os.path.isdir(file):
+    print(f"Warning: '{file}' is a directory. Skipping.", file=sys.stderr)
+    continue
   timings = get_timings_from_logcat(file)
   timings = add_derived_timings(timings)
   results.append(timings)
+
+if not results:
+  print("Error: No valid logcat files processed.", file=sys.stderr)
+  sys.exit(1)
 
 print_summary(results)
 intervals = get_intervals(results)
