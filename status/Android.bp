@@ -19,7 +19,6 @@ package {
 
 rust_defaults {
     name: "sdv_status@rust_defaults",
-    system_ext_specific: true,
     product_available: true,
     vendor_available: true,
     host_supported: true,
@@ -31,7 +30,6 @@ rust_defaults {
 
 cc_defaults {
     name: "sdv_status@cc_defaults",
-    system_ext_specific: true,
     product_available: true,
     vendor_available: true,
     host_supported: true,
