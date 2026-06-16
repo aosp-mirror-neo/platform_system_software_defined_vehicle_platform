@@ -25,7 +25,7 @@
 # /product/etc/${ro.boot.sdv.init_open_dice.sample_file}, or, if the property is unset, it passes
 # the `sample_dice_handover_file` string which makes init_open_dice load
 # /product/etc/sample_dice_handover_file.
-service init_open_dice /system_ext/bin/init_open_dice_from_file \
+service init_open_dice /system/bin/init_open_dice_from_file \
         ${ro.boot.sdv.init_open_dice.sample_file:-sample_dice_handover_file}
     class core
     disabled
