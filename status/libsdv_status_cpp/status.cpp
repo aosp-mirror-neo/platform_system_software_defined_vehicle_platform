@@ -117,6 +117,15 @@ std::string SdvStatus::toString() const {
     return os.str();
 }
 
+std::string SdvStatus::getMessage() const {
+    const char* c_message = ASDV_Status_getMessage(mStatus);
+    if (c_message == nullptr) {
+        return "";
+    } else {
+        return std::string(c_message);
+    }
+}
+
 std::ostream& operator<<(std::ostream& os, const SdvStatus& status) {
     const char* c_message = ASDV_Status_getMessage(status.mStatus);
     if (c_message == nullptr) {
