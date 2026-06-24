@@ -159,6 +159,12 @@ public:
      */
     std::string toString() const;
 
+    /**
+     * String message associated with status; differes from toString() in that numeric
+     * code is not included.
+     */
+    std::string getMessage() const;
+
     /*
      * See operator below.
      */
