@@ -263,4 +263,6 @@ cvd \
  -report_anonymous_usage_stats=y \
  -extra_bootconfig_args="$PARAMS" \
  -default_vvmtruststore_file_name="$VVMTRUSTSTORE_IMG_FILENAME" \
- --enable_sandbox="$ENABLE_SANDBOX"
+ --enable_sandbox="$ENABLE_SANDBOX" \
+ --display0=width=1920,height=720 \
+ --gpu_mode=guest_swiftshader
