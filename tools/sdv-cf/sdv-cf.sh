@@ -175,7 +175,7 @@ if [ "${PREPROVISIONED}" = "img" ] || [ "${PREPROVISIONED}" = "etc" ]; then
   # Set the factory trust to match the preprovisioned uds_pubs
   if [ -z "${FACTORY_TRUST}" ]; then
     # SHA256(uds_pubs)
-    FACTORY_TRUST="c779a73d0595a6814ba0414a419e99ad4026ad0feb603f2ad80ee6a9e4d1adb7"
+    FACTORY_TRUST="e4e5023d31362bf0ba8437dd7d001e155861661766634b68c071e07c741795dc"
   fi
 elif [ "${PREPROVISIONED}" = "none" ]; then
   if [ -z "${FACTORY_TRUST}" ]; then
