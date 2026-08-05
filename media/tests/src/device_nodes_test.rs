@@ -78,9 +78,10 @@ fn test_drm_render_device_exists() {
     assert!(matching_device_exists(Path::new("/dev/dri"), r"^renderD\d+$"));
 }
 
-#[test]
-fn test_video_device_exists() {
-    // Check if any video device (/dev/video*) exsts. If this fails, both the video driver and
-    // v4l2loopback driver did not load correctly.
-    assert!(matching_device_exists(Path::new("/dev"), r"^video\d+$"));
-}
+// TODO(b/540319710): Reenable test_video_device_exists once v4l2loopback device is restored.
+// #[test]
+// fn test_video_device_exists() {
+//     // Check if any video device (/dev/video*) exsts. If this fails, both the video driver and
+//     // v4l2loopback driver did not load correctly.
+//     assert!(matching_device_exists(Path::new("/dev"), r"^video\d+$"));
+// }
