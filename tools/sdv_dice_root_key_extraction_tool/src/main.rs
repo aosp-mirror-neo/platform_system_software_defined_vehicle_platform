@@ -30,7 +30,7 @@ fn hwtrust_session() -> Session {
         options: Options {
             dice_profile_range: DiceProfileRange::new(
                 ProfileVersion::Android15,
-                ProfileVersion::Android16,
+                ProfileVersion::Android18,
             ),
             allow_any_mode: true,
             ..Default::default()
