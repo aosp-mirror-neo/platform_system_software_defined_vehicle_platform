@@ -22,10 +22,10 @@ use hwtrust::{
 pub fn hwtrust_session() -> Session {
     Session {
         options: Options {
-            // Accepting the profile versions from android.15 until the latest, WIP, android.18.
+            // Accepting the profile versions from android.15 until the latest, WIP, android.16.
             dice_profile_range: DiceProfileRange::new(
                 dice::ProfileVersion::Android15,
-                dice::ProfileVersion::Android18,
+                dice::ProfileVersion::Android16,
             ),
             // SDV profile for DICE allows any Open Profile for DICE Mode Value, not just Normal.
             allow_any_mode: true,
