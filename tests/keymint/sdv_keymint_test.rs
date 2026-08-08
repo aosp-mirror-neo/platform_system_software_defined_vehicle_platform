@@ -21,7 +21,7 @@ use android_hardware_security_rkp::aidl::android::hardware::security::keymint::{
     MacedPublicKey::MacedPublicKey,
 };
 
-use anyhow::{Context, anyhow, bail};
+use anyhow::{anyhow, bail, Context};
 use binder::Status;
 use log::{info, warn};
 use sdv_log::init_logger;
@@ -34,8 +34,8 @@ use android_hardware_security_keymint::aidl::android::hardware::security::keymin
     PaddingMode::PaddingMode, Tag::Tag,
 };
 
-fn get_default_remotely_provisioned_component_service()
--> anyhow::Result<binder::Strong<dyn IRemotelyProvisionedComponent>> {
+fn get_default_remotely_provisioned_component_service(
+) -> anyhow::Result<binder::Strong<dyn IRemotelyProvisionedComponent>> {
     let remotely_provisioned_component_descriptor: &str =
         <BpRemotelyProvisionedComponent as IRemotelyProvisionedComponent>::get_descriptor();
     let default_remotely_provisioned_component_service_name =
@@ -216,10 +216,10 @@ fn android14_hwtrust_session() -> hwtrust::session::Session {
     // Session contains the options for the DICE verification.
     Session {
         options: Options {
-            // Accepting the profile versions from android.14 until the latest, WIP, android.18.
+            // Accepting the profile versions from android.14 until the latest, WIP, android.16.
             dice_profile_range: DiceProfileRange::new(
                 ProfileVersion::Android14,
-                ProfileVersion::Android18,
+                ProfileVersion::Android16,
             ),
             // SDV profile for DICE allows any Open Profile for DICE Mode Value, not just Normal.
             allow_any_mode: true,
@@ -237,10 +237,10 @@ fn android15_hwtrust_session() -> hwtrust::session::Session {
     // Session contains the options for the DICE verification.
     Session {
         options: Options {
-            // Accepting the profile versions from android.15 until the latest, WIP, android.18.
+            // Accepting the profile versions from android.15 until the latest, WIP, android.16.
             dice_profile_range: DiceProfileRange::new(
                 ProfileVersion::Android15,
-                ProfileVersion::Android18,
+                ProfileVersion::Android16,
             ),
             // SDV profile for DICE allows any Open Profile for DICE Mode Value, not just Normal.
             allow_any_mode: true,
